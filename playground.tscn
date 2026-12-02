@@ -1,3 +1,51 @@
 [gd_scene format=3 uid="uid://8lidg4hqe43w"]
 
-[node name="Node2D" type="Node2D" unique_id=1484568990]
+[ext_resource type="PackedScene" uid="uid://cfa3xni5hj64u" path="res://player/player.tscn" id="1_rupst"]
+
+[sub_resource type="Gradient" id="Gradient_edjgo"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xksb7"]
+gradient = SubResource("Gradient_edjgo")
+width = 32
+height = 32
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fc23s"]
+size = Vector2(32, 32)
+
+[node name="Playground" type="Node2D" unique_id=1484568990]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1323740578]
+position = Vector2(240, 260)
+scale = Vector2(15.96875, 1)
+texture = SubResource("GradientTexture2D_xksb7")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=1576179564]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=1123951431]
+shape = SubResource("RectangleShape2D_fc23s")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=215009711]
+position = Vector2(-9.966487, 135.18121)
+rotation = 1.5704715
+scale = Vector2(9.519923, 1)
+texture = SubResource("GradientTexture2D_xksb7")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D2" unique_id=439247545]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D2/StaticBody2D" unique_id=1954643807]
+shape = SubResource("RectangleShape2D_fc23s")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1135491866]
+position = Vector2(495, 133)
+rotation = 1.5704715
+scale = Vector2(9.519923, 1)
+texture = SubResource("GradientTexture2D_xksb7")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D3" unique_id=1788251749]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D3/StaticBody2D" unique_id=2021076185]
+shape = SubResource("RectangleShape2D_fc23s")
+
+[node name="Player" parent="." unique_id=2051131884 instance=ExtResource("1_rupst")]
+position = Vector2(225, 58)
