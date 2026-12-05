@@ -11,21 +11,25 @@ var next_state: PlayerState
 
 # Whap happens when the state is initialized?
 func init() -> void:
+	print("init! ", name)
 	pass
 
 
 # What happens when we enter this state?
 func enter() -> void:
+	print("enter! ", name)
 	pass
 
 
 # What happens when we exit this state?
 func exit() -> void:
+	print("exit! ", name)
 	pass
 
 
 # What happens when input is pressed?
 func handle_input(_event: InputEvent) -> PlayerState:
+	print("input! ", name)
 	return next_state
 
 
