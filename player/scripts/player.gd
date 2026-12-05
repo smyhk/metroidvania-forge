@@ -31,9 +31,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	update_direction()
-	change_state(current_state.process(_delta))
+	change_state(current_state.process(delta))
 
 
 func _physics_process(delta: float) -> void:
