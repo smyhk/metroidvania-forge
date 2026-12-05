@@ -19,7 +19,9 @@ func exit() -> void:
 
 # What happens when input is pressed?
 func handle_input(_event: InputEvent) -> PlayerState:
-	# Handle inputs
+	if _event.is_action_pressed("jump"):
+		return jump
+
 	return next_state
 
 
