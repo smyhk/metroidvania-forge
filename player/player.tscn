@@ -13,6 +13,17 @@ size = Vector2(16, 46)
 [node name="Player" type="CharacterBody2D" unique_id=2051131884]
 script = ExtResource("1_oul6g")
 
+[node name="States" type="Node" parent="." unique_id=1475833386]
+
+[node name="Idle" type="Node" parent="States" unique_id=670029672]
+unique_name_in_owner = true
+script = ExtResource("2_g1dw6")
+
+[node name="Run" type="Node" parent="States" unique_id=581485759]
+unique_name_in_owner = true
+script = ExtResource("3_yw30f")
+move_speed = 150.0
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1087284510]
 position = Vector2(0, -24)
 texture = SubResource("PlaceholderTexture2D_kqu6x")
@@ -21,10 +32,11 @@ texture = SubResource("PlaceholderTexture2D_kqu6x")
 position = Vector2(0, -23)
 shape = SubResource("RectangleShape2D_fc23s")
 
-[node name="States" type="Node" parent="." unique_id=1475833386]
-
-[node name="Idle" type="Node" parent="States" unique_id=670029672]
-script = ExtResource("2_g1dw6")
-
-[node name="Run" type="Node" parent="States" unique_id=581485759]
-script = ExtResource("3_yw30f")
+[node name="Label" type="Label" parent="." unique_id=429139032]
+offset_left = -37.0
+offset_top = -71.0
+offset_right = 37.0
+offset_bottom = -48.0
+theme_override_font_sizes/font_size = 12
+text = "label"
+horizontal_alignment = 1
