@@ -31,6 +31,7 @@ func process(_delta: float) -> PlayerState:
 # What happens each physics_process tick in this state?
 func physics_process(_delta: float) -> PlayerState:
 	if player.is_on_floor():
+		player.add_jump_debug_indicator(Color.RED)
 		return idle
 	player.velocity.x = player.direction.x * player.move_speed
 	return next_state

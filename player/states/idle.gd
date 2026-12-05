@@ -36,4 +36,7 @@ func process(_delta: float) -> PlayerState:
 # What happens each physics_process tick in this state?
 func physics_process(_delta: float) -> PlayerState:
 	player.velocity.x = 0.0
+	if player.is_on_floor() == false:
+		return fall
+
 	return next_state

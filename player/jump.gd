@@ -13,12 +13,14 @@ func enter() -> void:
 	# Play animation
 	
 	# make jump
+	player.add_jump_debug_indicator(Color.LIME_GREEN)
 	player.velocity.y = -jump_velocity
 	pass
 
 
 # What happens when we exit this state?
 func exit() -> void:
+	player.add_jump_debug_indicator(Color.YELLOW)
 	pass
 
 

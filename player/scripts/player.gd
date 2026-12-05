@@ -1,5 +1,7 @@
 class_name Player extends CharacterBody2D
 
+const DEBUG_JUMP_INDICATOR = preload("uid://1n5lkptfbcul")
+
 #region /// Export Variables
 @export var move_speed: float = 150.0
 #endregion
@@ -85,3 +87,12 @@ func update_direction() -> void:
 	var x_axis = Input.get_axis("move_left", "move_right")
 	var y_axis = Input.get_axis("move_up", "move_down")
 	direction = Vector2(x_axis, y_axis)
+
+
+func add_jump_debug_indicator(color: Color = Color.RED) -> void:
+	var d: Node2D = DEBUG_JUMP_INDICATOR.instantiate()
+	get_tree().root.add_child(d)
+	d.global_position = global_position
+	d.modulate = color
+	await get_tree().create_timer(3.0).timeout
+	d.queue_free()
