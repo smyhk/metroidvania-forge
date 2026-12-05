@@ -19,7 +19,7 @@ func _physics_process(_delta: float) -> void:
 	elif Input.is_action_pressed("move_right"):
 		velocity.x = 100
 
-	velocity.y = velocity.y + 980 * _delta
+	velocity.y = velocity.y + (980 * _delta)
 	
 	move_and_slide()
 	
