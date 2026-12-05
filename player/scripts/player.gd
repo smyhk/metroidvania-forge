@@ -1,5 +1,18 @@
 class_name Player extends CharacterBody2D
 
+#region /// State Machine Varialbes
+var states: Array[PlayerState]
+var current_state: PlayerState:
+	get: return states.front()
+var previous_state: PlayerState:
+	get: return states[1]
+#endregion
+
+#region /// Standard Variables
+var direction: Vector2 = Vector2.ZERO
+var gravity: float = 980
+#endregion
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -12,15 +25,8 @@ func _process(_delta: float) -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	velocity.x = 0
-	
-	if Input.is_action_pressed("move_left"):
-		velocity.x = -100.0
-	elif Input.is_action_pressed("move_right"):
-		velocity.x = 100
+	pass
 
-	velocity.y = velocity.y + (980 * _delta)
-	
-	move_and_slide()
-	
+
+func initialize_states() -> void:
 	pass
