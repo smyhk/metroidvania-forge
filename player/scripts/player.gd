@@ -17,6 +17,7 @@ var previous_state: PlayerState:
 #region /// Standard Variables
 var direction: Vector2 = Vector2.ZERO
 var gravity: float = 980
+var gravity_multiplier: float = 1.0
 #endregion
 
 
@@ -35,13 +36,13 @@ func _process(_delta: float) -> void:
 	change_state(current_state.process(_delta))
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	# Set the gravity on the player
-	velocity.y += gravity * _delta
+	velocity.y += gravity * delta * gravity_multiplier
 	
 	move_and_slide()
 	
-	change_state(current_state.physics_process(_delta))
+	change_state(current_state.physics_process(delta))
 
 
 func initialize_states() -> void:

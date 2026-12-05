@@ -44,5 +44,8 @@ func physics_process(_delta: float) -> PlayerState:
 		return idle
 	elif player.velocity.y >= 0.0:
 		return fall
+	
+	# Allow player to move while jumping
 	player.velocity.x = player.direction.x * player.move_speed
+	
 	return next_state
