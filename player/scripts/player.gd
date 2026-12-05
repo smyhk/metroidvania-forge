@@ -17,16 +17,25 @@ var gravity: float = 980
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	initialize_states()
-	pass # Replace with function body.
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	update_direction()
+	current_state.handle_input(event)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	pass
+	change_state(current_state.process(_delta))
 
 
 func _physics_process(_delta: float) -> void:
-	pass
+	# Set the gravity on the player
+	velocity.y += gravity * _delta
+	
+	move_and_slide()
+	
+	change_state(current_state.physics_process(_delta))
 
 
 func initialize_states() -> void:
@@ -49,7 +58,6 @@ func initialize_states() -> void:
 	# set the first state
 	change_state(current_state)
 	current_state.enter()
-	pass
 
 
 func change_state(new_state: PlayerState) -> void:
@@ -64,5 +72,8 @@ func change_state(new_state: PlayerState) -> void:
 	states.push_front(new_state)
 	current_state.enter()
 	states.resize(3)
-	
-	pass
+
+
+func update_direction() -> void:
+	# var previous_direction: Vector2 = direction
+	direction = Input.get_vector("move_left", "move_right", "move_up","move_down")
