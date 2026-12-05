@@ -76,4 +76,7 @@ func change_state(new_state: PlayerState) -> void:
 
 func update_direction() -> void:
 	# var previous_direction: Vector2 = direction
-	direction = Input.get_vector("move_left", "move_right", "move_up","move_down")
+	# direction = Input.get_vector("move_left", "move_right", "move_up","move_down")
+	var x_axis = Input.get_axis("move_left", "move_right")
+	var y_axis = Input.get_axis("move_up", "move_down")
+	direction = Vector2(x_axis, y_axis)
