@@ -1,0 +1,43 @@
+class_name PlayerStateJump extends PlayerState
+
+@export var jump_velocity: float = 450.0
+
+
+# What happens when the state is initialized?
+func init() -> void:
+	pass
+
+
+# What happens when we enter this state?
+func enter() -> void:
+	# Play animation
+	
+	# make jump
+	player.velocity.y = -jump_velocity
+	pass
+
+
+# What happens when we exit this state?
+func exit() -> void:
+	pass
+
+
+# What happens when input is pressed?
+func handle_input(_event: InputEvent) -> PlayerState:
+	# Handle inputs	
+	return next_state
+
+
+# What happens each tick in this state?
+func process(_delta: float) -> PlayerState:
+	return next_state
+
+
+# What happens each physics_process tick in this state?
+func physics_process(_delta: float) -> PlayerState:
+	if player.is_on_floor():
+		return idle
+	elif player.velocity.y >= 0.0:
+		return fall
+		
+	return next_state

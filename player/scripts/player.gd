@@ -24,7 +24,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	current_state.handle_input(event)
+	change_state(current_state.handle_input(event))
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

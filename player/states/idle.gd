@@ -1,7 +1,7 @@
 class_name PlayerStateIdle extends PlayerState
 
 
-# Whap happens when the state is initialized?
+# What happens when the state is initialized?
 func init() -> void:
 	pass
 
@@ -19,6 +19,9 @@ func exit() -> void:
 
 # What happens when input is pressed?
 func handle_input(_event: InputEvent) -> PlayerState:
+	if _event.is_action_pressed("jump"):
+		return jump
+		
 	return next_state
 
 

@@ -1,7 +1,7 @@
 class_name PlayerStateRun extends PlayerState
 
 
-# Whap happens when the state is initialized?
+# What happens when the state is initialized?
 func init() -> void:
 	pass
 

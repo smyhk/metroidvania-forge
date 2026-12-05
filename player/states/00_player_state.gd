@@ -8,10 +8,12 @@ var next_state: PlayerState
 # references to all other states
 @onready var idle: PlayerStateIdle = %Idle
 @onready var run: PlayerStateRun = %Run
+@onready var jump: PlayerStateJump = %Jump
+@onready var fall: PlayerStateFall = %Fall
 #endregion
 
 
-# Whap happens when the state is initialized?
+# What happens when the state is initialized?
 func init() -> void:
 	pass
 
