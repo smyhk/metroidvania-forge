@@ -13,6 +13,16 @@ height = 32
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fc23s"]
 size = Vector2(32, 32)
 
+[sub_resource type="Gradient" id="Gradient_rupst"]
+colors = PackedColorArray(0.00017032285, 0.32284692, 0.92089695, 1, 0, 0.07499993, 0.9, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_fc23s"]
+gradient = SubResource("Gradient_rupst")
+fill_to = Vector2(0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r5o8p"]
+size = Vector2(64, 64)
+
 [node name="Playground" type="Node2D" unique_id=1484568990]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1323740578]
@@ -93,5 +103,18 @@ texture = SubResource("GradientTexture2D_xksb7")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D7/StaticBody2D" unique_id=1725775019]
 shape = SubResource("RectangleShape2D_fc23s")
 
+[node name="OneWayPlatform" type="Sprite2D" parent="." unique_id=519877650]
+position = Vector2(272, 155)
+scale = Vector2(2.0443258, 0.21235783)
+texture = SubResource("GradientTexture2D_fc23s")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="OneWayPlatform" unique_id=386356771]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OneWayPlatform/StaticBody2D" unique_id=1767217375]
+shape = SubResource("RectangleShape2D_r5o8p")
+one_way_collision = true
+
 [node name="Player" parent="." unique_id=2051131884 instance=ExtResource("1_rupst")]
-position = Vector2(236, 76)
+position = Vector2(264, 74)
