@@ -7,6 +7,7 @@ class_name PlayerStateFall extends PlayerState
 var coyote_timer: float = 0.0
 var buffer_timer: float = 0.0
 
+
 # What happens when the state is initialized?
 func init() -> void:
 	pass
