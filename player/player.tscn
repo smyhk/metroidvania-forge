@@ -13,6 +13,9 @@ size = Vector2(18, 48)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fc23s"]
 size = Vector2(16, 46)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g6k8r"]
+size = Vector2(16, 30)
+
 [node name="Player" type="CharacterBody2D" unique_id=2051131884]
 script = ExtResource("1_oul6g")
 
@@ -42,9 +45,16 @@ script = ExtResource("6_g6k8r")
 position = Vector2(0, -24)
 texture = SubResource("PlaceholderTexture2D_kqu6x")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2117717615]
+[node name="CollisionStand" type="CollisionShape2D" parent="." unique_id=2117717615]
 position = Vector2(0, -23)
 shape = SubResource("RectangleShape2D_fc23s")
+debug_color = Color(0, 0.6455299, 0.26477724, 0.41960785)
+
+[node name="CollisionCrouch" type="CollisionShape2D" parent="." unique_id=1397961913]
+position = Vector2(0, -15)
+shape = SubResource("RectangleShape2D_g6k8r")
+disabled = true
+debug_color = Color(0.7307272, 0.47144938, 0.10850001, 0.41960785)
 
 [node name="Label" type="Label" parent="." unique_id=429139032]
 offset_left = -37.0
