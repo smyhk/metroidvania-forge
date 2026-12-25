@@ -13,12 +13,18 @@ func enter() -> void:
 	# play animation
 	player.collision_stand.disabled = true
 	player.collision_crouch.disabled = false
+	
+	player.sprite.scale.y = 0.625
+	player.sprite.position.y = -15.0
 
 
 # What happens when we exit this state?
 func exit() -> void:
 	player.collision_stand.disabled = false
 	player.collision_crouch.disabled = true
+	
+	player.sprite.scale.y = 1.0
+	player.sprite.position.y = -24.0
 
 
 # What happens when input is pressed?
