@@ -30,6 +30,10 @@ func exit() -> void:
 # What happens when input is pressed?
 func handle_input(event: InputEvent) -> PlayerState:
 	if event.is_action_pressed("jump"):
+		if player.one_way_platform_ray_cast.is_colliding():
+			player.position.y += 4.0
+			return fall
+
 		return jump
 		
 	return next_state
